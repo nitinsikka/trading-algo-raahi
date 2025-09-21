@@ -1,0 +1,47 @@
+default:
+  # ========================================================================
+  # CORE PARAMETERS
+  # ========================================================================
+
+  # Index symbol for price and OI tracking
+  index_symbol: "NSE:NIFTY 50"
+
+  # Option series identifier (e.g., NIFTY24SEP)
+  # This should be updated to the current month's expiry series
+  symbol_initials: "NIFTY24SEP"
+
+  # ========================================================================
+  # TABLE AND UPDATE SETTINGS
+  # ========================================================================
+
+  # Time in seconds between each update of the tables
+  update_interval: 60
+
+  # Number of strikes to show above and below the ATM strike
+  # For example, 2 will show ATM-2, ATM-1, ATM, ATM+1, ATM+2
+  strikes_to_show: 2
+
+  # ========================================================================
+  # COLOR CODING THRESHOLDS
+  # ========================================================================
+  # Percentage change thresholds to color a cell red.
+  # Format: {time_in_minutes: percentage_threshold}
+  color_thresholds:
+    3: 10    # > 10% change in 3 minutes
+    5: 12    # > 12% change in 5 minutes
+    10: 15   # > 15% change in 10 minutes
+    15: 30   # > 30% change in 15 minutes
+    30: 30   # > 30% change in 30 minutes
+    180: 100 # > 100% change in 3 hours (180 minutes)
+
+  # ========================================================================
+  # ALERT SETTINGS
+  # ========================================================================
+
+  # Percentage of red cells in a table to trigger the sound alert
+  alert_threshold_percentage: 30
+
+  # Path to the alert sound file.
+  # If you want to use a custom sound, place the file in the project
+  # and provide the path here. A default sound will be created if left empty.
+  alert_sound_file: "alert.wav"
